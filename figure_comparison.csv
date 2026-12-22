@@ -1,0 +1,67 @@
+figure,series,voltage,table_mean_mm,paired_curve,curve_read_mm,diff_mm,agrees,nearest_curve,nearest_diff_mm
+12,Table 2 (first trial),0 V,0.0000,Forward behavior,-0.10,+0.10,1,Forward behavior,0.10
+12,Table 2 (first trial),0.5 V,0.2200,Forward behavior,0.15,+0.07,1,Forward behavior,0.07
+12,Table 2 (first trial),1.0 V,0.7700,Forward behavior,0.67,+0.10,1,Forward behavior,0.10
+12,Table 2 (first trial),1.5 V,1.9600,Forward behavior,1.84,+0.12,1,Forward behavior,0.12
+12,Table 2 (first trial),2.0 V,3.3900,Forward behavior,3.27,+0.12,1,Forward behavior,0.12
+12,Table 2 (first trial),2.5 V,3.6100,Forward behavior,3.52,+0.09,1,Forward behavior,0.09
+12,Table 2 (first trial),3.0 V,4.4200,Forward behavior,4.31,+0.11,1,Forward behavior,0.11
+12,Table 2 (first trial),3.5 V,6.3700,Forward behavior,6.24,+0.13,1,Forward behavior,0.13
+12,Table 2 (first trial),4.0 V,8.3900,Forward behavior,8.25,+0.14,1,Forward behavior,0.14
+12,Table 2 (first trial),4.5 V,10.5400,Forward behavior,10.42,+0.12,1,Forward behavior,0.12
+12,Table 2 (first trial),5.0 V,12.0500,Forward behavior,,,,Trial 1,0.14
+12,ESI Table 2,0 V,0.3644,Trial 1,0.76,-0.39,0,Trial 1,0.39
+12,ESI Table 2,0.5 V,0.5648,Trial 1,0.95,-0.39,0,Trial 1,0.39
+12,ESI Table 2,1.0 V,2.7243,Trial 1,1.52,+1.20,0,Trial 2,0.36
+12,ESI Table 2,1.5 V,3.6919,Trial 1,2.69,+1.00,0,Trial 2,0.15
+12,ESI Table 2,2.0 V,6.0874,Trial 1,4.10,+1.99,0,Trial 2,1.12
+12,ESI Table 2,2.5 V,4.9421,Trial 1,4.34,+0.61,0,Trial 2,0.24
+12,ESI Table 2,3.0 V,6.3466,Trial 1,5.16,+1.19,0,Trial 2,0.34
+12,ESI Table 2,3.5 V,8.6201,Trial 1,7.08,+1.54,0,Trial 2,0.68
+12,ESI Table 2,4.0 V,10.3472,Trial 1,9.07,+1.28,0,Trial 2,0.42
+12,ESI Table 2,4.5 V,10.6105,Trial 1,11.23,-0.62,0,Forward behavior,0.19
+12,ESI Table 2,5.0 V,12.1249,Trial 1,11.91,+0.21,0,Trial 1,0.21
+12,ESI Table 3,0 V,0.4243,Trial 2,1.60,-1.17,0,Trial 1,0.33
+12,ESI Table 3,0.5 V,0.4872,Trial 2,1.80,-1.31,0,Forward behavior,0.34
+12,ESI Table 3,1.0 V,2.8191,Trial 2,2.37,+0.45,0,Trial 2,0.45
+12,ESI Table 3,1.5 V,3.9293,Trial 2,3.54,+0.39,0,Trial 2,0.39
+12,ESI Table 3,2.0 V,5.3632,Trial 2,4.97,+0.39,0,Trial 2,0.39
+12,ESI Table 3,2.5 V,5.4595,Trial 2,5.18,+0.28,0,Trial 2,0.28
+12,ESI Table 3,3.0 V,6.3300,Trial 2,6.01,+0.32,0,Trial 2,0.32
+12,ESI Table 3,3.5 V,8.4224,Trial 2,7.94,+0.49,0,Trial 2,0.49
+12,ESI Table 3,4.0 V,11.4613,Trial 2,9.93,+1.53,0,Trial 2,1.53
+12,ESI Table 3,4.5 V,10.6222,Trial 2,11.99,-1.37,0,Forward behavior,0.20
+12,ESI Table 3,5.0 V,12.1162,Trial 2,11.82,+0.30,0,Trial 1,0.20
+13,Table 3 (first trial),0 V,0.0000,Forward behavior,-0.12,+0.12,1,Forward behavior,0.12
+13,Table 3 (first trial),0.5 V,0.2800,Forward behavior,0.17,+0.11,1,Forward behavior,0.11
+13,Table 3 (first trial),1.0 V,0.9500,Forward behavior,0.82,+0.13,1,Forward behavior,0.13
+13,Table 3 (first trial),1.5 V,2.1500,Forward behavior,2.02,+0.13,1,Forward behavior,0.13
+13,Table 3 (first trial),2.0 V,3.4900,Forward behavior,3.37,+0.12,1,Forward behavior,0.12
+13,Table 3 (first trial),2.5 V,5.4000,Forward behavior,5.28,+0.12,1,Forward behavior,0.12
+13,Table 3 (first trial),3.0 V,9.0000,Forward behavior,8.85,+0.15,0,Forward behavior,0.15
+13,Table 3 (first trial),3.5 V,10.4200,Forward behavior,10.33,+0.09,1,Forward behavior,0.09
+13,Table 3 (first trial),4.0 V,11.7600,Forward behavior,11.65,+0.11,1,Forward behavior,0.11
+13,Table 3 (first trial),4.5 V,14.5600,Forward behavior,14.47,+0.09,1,Forward behavior,0.09
+13,Table 3 (first trial),5.0 V,15.0500,Forward behavior,,,,,
+13,ESI Table 4,0 V,0.3831,Trial 1,0.52,-0.14,1,Trial 1,0.14
+13,ESI Table 4,0.5 V,0.6424,Trial 1,0.82,-0.18,0,Trial 1,0.18
+13,ESI Table 4,1.0 V,2.7813,Trial 1,1.47,+1.31,0,Trial 2,0.93
+13,ESI Table 4,1.5 V,4.5365,Trial 1,2.68,+1.85,0,Trial 2,1.47
+13,ESI Table 4,2.0 V,5.2742,Trial 1,4.03,+1.24,0,Trial 2,0.87
+13,ESI Table 4,2.5 V,7.5407,Trial 1,5.99,+1.55,0,Trial 2,1.20
+13,ESI Table 4,3.0 V,10.9702,Trial 1,9.57,+1.40,0,Trial 2,1.11
+13,ESI Table 4,3.5 V,12.5535,Trial 1,10.98,+1.58,0,Trial 2,1.21
+13,ESI Table 4,4.0 V,14.2639,Trial 1,12.32,+1.95,0,Trial 2,1.56
+13,ESI Table 4,4.5 V,14.6387,Trial 1,,,,Forward behavior,0.17
+13,ESI Table 4,5.0 V,15.1100,Trial 1,,,,,
+13,ESI Table 5,0 V,0.4430,Trial 2,0.89,-0.45,0,Trial 1,0.08
+13,ESI Table 5,0.5 V,0.5952,Trial 2,1.17,-0.58,0,Trial 1,0.23
+13,ESI Table 5,1.0 V,3.5012,Trial 2,1.85,+1.65,0,Trial 2,1.65
+13,ESI Table 5,1.5 V,4.2869,Trial 2,3.06,+1.22,0,Trial 2,1.22
+13,ESI Table 5,2.0 V,5.7077,Trial 2,4.41,+1.30,0,Trial 2,1.30
+13,ESI Table 5,2.5 V,7.6149,Trial 2,6.34,+1.28,0,Trial 2,1.28
+13,ESI Table 5,3.0 V,10.9987,Trial 2,9.86,+1.14,0,Trial 2,1.14
+13,ESI Table 5,3.5 V,11.9613,Trial 2,11.34,+0.62,0,Trial 2,0.62
+13,ESI Table 5,4.0 V,13.5857,Trial 2,12.70,+0.89,0,Trial 2,0.89
+13,ESI Table 5,4.5 V,14.6137,Trial 2,15.11,-0.49,0,Forward behavior,0.14
+13,ESI Table 5,5.0 V,15.1224,Trial 2,,,,,
