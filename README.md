@@ -6,7 +6,7 @@
 - The recipe: each cell is the **same cell of the article's Table 2 or Table 3** (the "first trial") plus a multiple of one uniform draw from MATLAB's default random stream (Mersenne Twister, seed 5489), drawn column by column, 110 per table. One routine, run repeatedly from the start of the stream, also produces each table's three multipliers by rejection loops. The sums are rounded to 4 decimals; the ESI prints them with 3, truncated in most cells and rounded in some.
 - The paper presents the ESI tables as repeated measurements: "To check the repeatability of the SPEES/PVDF/Pt and SPEES/PVDF/SGO/Pt IPMC membranes, the same experiments were conducted for both IPMC membranes 3 × 10 (30) times, as given in the ESI (ESI Tables 2–5†)" (Results). It does not say that any values were simulated.
 - Every ESI cell is at least its first-trial cell (440 of 440). Tables 2 and 3 print 0 in every row at 0 V; the ESI tables print 0.013–0.760 mm there.
-- Figures 12 and 13, whose "Trial 1" and "Trial 2" curves the text describes as averages of each set of 10 experiments, do not follow the means of ESI Tables 2–5 (1 of 41 readable points within ±0.15 mm, up to 1.99 mm away); their "Forward behavior" curves follow the means of Tables 2 and 3 (19 of 20).
+- Figures 12 and 13, whose "Trial 1" and "Trial 2" curves the text describes as averages of each set of 10 experiments, do not follow the means of ESI Tables 2–5 (5 of 43 readable points within ±0.15 mm, 4 of them at 5 V where every curve ends on the same marker; up to 1.99 mm away); their "Forward behavior" curves follow the means of Tables 2 and 3 (21 of 22).
 
 ## Paper
 
@@ -129,7 +129,7 @@ end
 
 - **Base values.** Every ESI cell starts from the first-trial cell in the same row and column (Table 2 for the SPEES/PVDF/Pt tables, ESI Tables 2 and 3; Table 3 for the SPEES/PVDF/SGO/Pt tables, ESI Tables 4 and 5), and a non-negative amount is added. Each "trial" is the first trial shifted upwards, cell by cell, by a uniform amount between 0 and a multiplier.
 - **Ranges.** Each table has three multipliers: one for 0 and 0.5 V (0.754–0.778 mm), one for 1.0–4.0 V (4.036–4.059 mm) and one for 4.5 and 5.0 V (0.107–0.170 mm). Each is 0.8, 4.1 or 0.2 times a uniform draw, redrawn until it reaches 0.7, 4.0 or 0.1.
-- **Stream positions.** `rand(10, 11)` fills the matrix column by column, so the 0 V column takes the first 10 draws of each block, the 0.5 V column the next 10, and so on. The blocks are draws 906–1015 (ESI Table 4), 1048–1157 (ESI Table 5), 13146–13255 (ESI Table 2) and 13308–13417 (ESI Table 3) of one stream. Each table's multipliers come from the draws just before its block.
+- **Stream positions.** `rand(10, 11)` fills the matrix column by column, so the 0 V column takes the first 10 draws of each block, the 0.5 V column the next 10, and so on. The blocks are draws 906–1015 (ESI Table 4), 1048–1157 (ESI Table 5), 13146–13255 (ESI Table 2) and 13308–13417 (ESI Table 3) of one stream, counting the first draw as 0. Each table's multipliers come from the draws just before its block.
 - **Runs not in the paper.** Runs 1–4 and 7–78 stand for the draws before and between the tables; see "Technical notes".
 - **Printed digits.** The program keeps 4 decimals. The ESI prints 438 of the 440 cells with 3 decimals: in 191 cells the printed value is the 4-decimal value truncated (`0.3036` printed `0.303`), in 17 it is rounded (`11.6228` printed `11.623`), and in 232 both give the same digits. One cell is printed with all 4 decimals (ESI Table 3, d5, 3.5 V: `9.0161`), and one with 2 (ESI Table 5, d7, 4.5 V: `14.55`, from `14.5520`). `replay.py` counts a cell as reproduced when its printed digits equal the 4-decimal value truncated or rounded to the printed decimals.
 - The paper does not say that any of these values were simulated.
@@ -163,19 +163,19 @@ Rows d1, d2 and d10 of each ESI table at 0, 1.0, 4.0 and 5.0 V. "Generated" is t
 
 ## Figures 12 and 13 compared with the ESI tables
 
-Figures 12 and 13 plot, for each membrane, "Forward behavior", "Trial 1", "Trial 2" and "Compensated by PID controller" from −5 to 5 V. The tables cover 0 to 5 V. For each table, the mean of its 10 rows at each voltage was compared with the height of the paired curve, read from the full-size published image (`make_overlays.py`; calibration from the figures' own labelled grid lines, 1 pixel = 0.05 mm in Figure 12 and 0.06 mm in Figure 13). Following the text, the first-trial tables are paired with "Forward behavior", and the two ESI tables of each membrane with "Trial 1" and "Trial 2" in table order.
+Figures 12 and 13 plot, for each membrane, "Forward behavior", "Trial 1", "Trial 2" and "Compensated by PID controller" from −5 to 5 V. The tables cover 0 to 5 V. For each table, the mean of its 10 rows at each voltage was compared with the height of the paired curve, read from the full-size published image (`make_overlays.py`; calibration from the figures' own labelled grid lines, 1 pixel = 0.05 mm in Figure 12 and 0.06 mm in Figure 13; at 5 V all curves end on one shared black marker, whose centre is read for every curve). Following the text, the first-trial tables are paired with "Forward behavior", and the two ESI tables of each membrane with "Trial 1" and "Trial 2" in table order.
 
 | figure | series (table means, 0–5 V) | paired curve | readable voltages | within ±0.15 mm | table mean − curve (mm) |
 |---|---|---|---|---|---|
-| 12 | Table 2 (first trial) | Forward behavior | 10 | 10 | +0.07 to +0.14 |
-| 12 | ESI Table 2 | Trial 1 | 11 | 0 | −0.62 to +1.99 |
-| 12 | ESI Table 3 | Trial 2 | 11 | 0 | −1.37 to +1.53 |
-| 13 | Table 3 (first trial) | Forward behavior | 10 | 9 | +0.09 to +0.15 |
-| 13 | ESI Table 4 | Trial 1 | 9 | 1 | −0.18 to +1.95 |
-| 13 | ESI Table 5 | Trial 2 | 10 | 0 | −0.58 to +1.65 |
+| 12 | Table 2 (first trial) | Forward behavior | 11 | 11 | +0.04 to +0.14 |
+| 12 | ESI Table 2 | Trial 1 | 11 | 1 | −0.62 to +1.99 |
+| 12 | ESI Table 3 | Trial 2 | 11 | 1 | −1.37 to +1.53 |
+| 13 | Table 3 (first trial) | Forward behavior | 11 | 10 | +0.02 to +0.15 |
+| 13 | ESI Table 4 | Trial 1 | 10 | 2 | −0.18 to +1.95 |
+| 13 | ESI Table 5 | Trial 2 | 11 | 1 | −0.58 to +1.65 |
 
-- **Forward behavior:** the curves follow the means of Table 2 (Figure 12) and Table 3 (Figure 13) at 19 of 20 readable voltages within ±0.15 mm. The reading lies 0.07–0.15 mm below every mean, also at 0 V where the mean is exactly 0, so part of this offset comes from reading the arrow-shaped markers.
-- **Trial 1 and Trial 2:** the curves do not follow the means of ESI Tables 2–5. At 1.0–4.0 V the ESI means lie above the paired curve at 28 of 28 readable points; at 0 and 0.5 V they lie below it at 8 of 8. The one agreeing point is ESI Table 4 at 0 V (0.14 mm). Every value is in `figure_comparison.csv`.
+- **Forward behavior:** the curves follow the means of Table 2 (Figure 12) and Table 3 (Figure 13) at 21 of 22 readable voltages within ±0.15 mm. The reading lies 0.02–0.15 mm below every mean, also at 0 V where the mean is exactly 0, so part of this offset comes from reading the arrow-shaped markers.
+- **Trial 1 and Trial 2:** the curves do not follow the means of ESI Tables 2–5. At 1.0–4.0 V the ESI means lie above the paired curve at 28 of 28 readable points; at 0 and 0.5 V they lie below it at 8 of 8. The agreeing points are ESI Table 4 at 0 V (0.14 mm) and all four ESI tables at 5 V (0.08–0.11 mm), where every curve of the figure, "Forward behavior" included, ends on the same marker. Every value is in `figure_comparison.csv`.
 
 ## Figure overlays
 

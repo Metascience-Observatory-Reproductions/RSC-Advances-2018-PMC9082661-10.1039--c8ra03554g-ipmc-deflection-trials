@@ -13,7 +13,8 @@ For the voltages of the tables (0-5 V) this script
 - recomputes the mean of the 10 experiments per voltage for the article's Tables 2 and 3
   (first trial) and for ESI Tables 2-5 (every cell reproduced by replay.py);
 - reads each coloured curve's height at each voltage from the image (mean row of the pixels
-  of that colour within 3 pixels of the voltage's position, inside the plot area);
+  of that colour within 3 pixels of the voltage's position, inside the plot area; at 5 V,
+  where all curves end on one shared black square, the centre of that square);
 - writes figure_comparison.csv and overlays/figure_12_overlay.png, figure_13_overlay.png.
 
 Axis calibration comes only from the figures' own labelled grid lines (pixel centres of the
@@ -95,6 +96,11 @@ for fig, c in FIGS.items():
         vals = []
         for v in V:
             x = int(round(float(x_px(c, v))))
+            if v == 5.0:
+                # every curve ends on one shared black square at 5 V: read its centre
+                ys, _ = np.nonzero(img[top:bottom, max(x - 3, 0):x + 4].max(2) < 70)
+                vals.append(float(mm_of(c, (ys.min() + ys.max()) / 2 + top)))
+                continue
             ys, _ = np.nonzero(mask[colour][top:bottom, max(x - 3, 0):x + 4])
             vals.append(float(mm_of(c, ys.mean() + top)) if len(ys) else float("nan"))
         read[curve] = np.array(vals)
